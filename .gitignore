@@ -1,0 +1,45 @@
+# ---- runtime artefacts -------------------------------------------------
+# Everything below is generated from *your* memory files and gateway. It
+# contains personal paths, hostnames and IPs. It must never be committed.
+output/
+output-raw/
+_smoke*/
+_verify/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite.bak-*
+data.sqlite.bak-*
+
+# ---- python ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# ---- tooling -----------------------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# ---- editors / os ------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- local config ------------------------------------------------------
+llmtools.toml
+.env

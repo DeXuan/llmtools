@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "generated": "2026-12-01 14:29:51",
+    "base": "http://127.0.0.1:20128/v1",
+    "mode": "both",
+    "timeout": 45,
+    "note": "DEMO DATA"
+  },
+  "results": [
+    {
+      "model": "openrouter/openrouter/free",
+      "provider": "openrouter",
+      "tested_at": "2026-12-01 14:29:51",
+      "repeat": 3,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "stability": "stable",
+      "basic": {
+        "ok": true,
+        "ms": 1540,
+        "completion_tokens": 19
+      },
+      "agent": {
+        "ok": true,
+        "ms": 1848.0,
+        "tool_calls": 1,
+        "kind": ""
+      },
+      "status": "usable",
+      "agent_ready": true,
+      "latency_ms": 1540,
+      "tok_s": 12.4,
+      "score": 91,
+      "error_kind": "",
+      "error_body": "",
+      "agent_kind": ""
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "tested_at": "2026-12-01 14:29:51",
+      "repeat": 3,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "stability": "stable",
+      "basic": {
+        "ok": true,
+        "ms": 2380,
+        "completion_tokens": 19
+      },
+      "agent": {
+        "ok": true,
+        "ms": 2856.0,
+        "tool_calls": 1,
+        "kind": ""
+      },
+      "status": "usable",
+      "agent_ready": true,
+      "latency_ms": 2380,
+      "tok_s": 8.1,
+      "score": 84,
+      "error_kind": "",
+      "error_body": "",
+      "agent_kind": ""
+    },
+    {
+      "model": "sensenova/deepseek-v4-flash",
+      "provider": "sensenova",
+      "tested_at": "2026-12-01 14:29:51",
+      "repeat": 3,
+      "pass_count": 2,
+      "pass_rate": 0.83,
+      "stability": "flaky",
+      "basic": {
+        "ok": true,
+        "ms": 3120,
+        "completion_tokens": 19
+      },
+      "agent": {
+        "ok": false,
+        "ms": 3744.0,
+        "tool_calls": 0,
+        "kind": "未调用工具"
+      },
+      "status": "usable",
+      "agent_ready": false,
+      "latency_ms": 3120,
+      "tok_s": 6.2,
+      "score": 73,
+      "error_kind": "",
+      "error_body": "",
+      "agent_kind": "未调用工具"
+    },
+    {
+      "model": "st/deepseek-v4.1-flash",
+      "provider": "st",
+      "tested_at": "2026-12-01 14:29:51",
+      "repeat": 3,
+      "pass_count": 2,
+      "pass_rate": 0.67,
+      "stability": "flaky",
+      "basic": {
+        "ok": true,
+        "ms": 4900,
+        "completion_tokens": 22
+      },
+      "agent": {
+        "ok": false,
+        "ms": 5880.0,
+        "tool_calls": 0,
+        "kind": "未调用工具"
+      },
+      "status": "usable",
+      "agent_ready": false,
+      "latency_ms": 4900,
+      "tok_s": 4.4,
+      "score": 66,
+      "error_kind": "",
+      "error_body": "",
+      "agent_kind": "未调用工具"
+    },
+    {
+      "model": "nvidia/minimaxai/minimax-m3",
+      "provider": "nvidia",
+      "tested_at": "2026-12-01 14:29:51",
+      "repeat": 3,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "stability": "down",
+      "basic": {
+        "ok": false,
+        "ms": 410,
+        "completion_tokens": 0
+      },
+      "agent": {
+        "ok": false,
+        "ms": 492.0,
+        "tool_calls": 0,
+        "kind": ""
+      },
+      "status": "failed",
+      "agent_ready": false,
+      "latency_ms": 410,
+      "tok_s": 0,
+      "score": 0,
+      "error_kind": "EOL/已下线",
+      "error_body": "demo failure body",
+      "agent_kind": "未调用工具"
+    },
+    {
+      "model": "openrouter/minimax/minimax-m3:free",
+      "provider": "openrouter",
+      "tested_at": "2026-12-01 14:29:51",
+      "repeat": 3,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "stability": "down",
+      "basic": {
+        "ok": false,
+        "ms": 503,
+        "completion_tokens": 0
+      },
+      "agent": {
+        "ok": false,
+        "ms": 603.6,
+        "tool_calls": 0,
+        "kind": ""
+      },
+      "status": "failed",
+      "agent_ready": false,
+      "latency_ms": 503,
+      "tok_s": 0,
+      "score": 0,
+      "error_kind": "EOL/已下线",
+      "error_body": "demo failure body",
+      "agent_kind": "未调用工具"
+    },
+    {
+      "model": "gemini/gemini-2.5-flash",
+      "provider": "gemini",
+      "tested_at": "2026-12-01 14:29:51",
+      "repeat": 3,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "stability": "down",
+      "basic": {
+        "ok": false,
+        "ms": 30000,
+        "completion_tokens": 0
+      },
+      "agent": {
+        "ok": false,
+        "ms": 36000.0,
+        "tool_calls": 0,
+        "kind": ""
+      },
+      "status": "failed",
+      "agent_ready": false,
+      "latency_ms": 30000,
+      "tok_s": 0,
+      "score": 0,
+      "error_kind": "超时",
+      "error_body": "demo failure body",
+      "agent_kind": "未调用工具"
+    }
+  ]
+}

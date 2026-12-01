@@ -1,0 +1,11 @@
+# Hermes / OpenClaw style provider block
+provider: openai-api
+base_url: http://127.0.0.1:20128/v1
+api_key_env: LLMTOOLS_API_KEY
+model: openrouter/openrouter/free
+request_timeout_seconds: 30
+fallback_providers:
+  - openrouter/openrouter/free
+  - nvidia/nvidia/nemotron-3-ultra-550b-a55b
+  - sensenova/deepseek-v4-flash
+  - st/deepseek-v4.1-flash

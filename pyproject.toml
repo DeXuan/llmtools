@@ -1,0 +1,47 @@
+# 工具配置专用文件。
+#
+# 本仓库不是可安装的分发包（纯标准库脚本 + 直接运行），因此刻意不包含
+# [build-system]。加构建后端只会把 `pip install .` 这条没人用的路径拉进
+# 维护范围，并且会和“直接 python xxx.py 就能跑”的定位冲突。
+
+[tool.pytest.ini_options]
+# 测试只在 tests/ 下收集；conftest.py 会在运行时把仓库根与 skill-distiller/
+# 插入 sys.path，所以这里不再重复配置 pythonpath（两处同时生效容易互相打架）。
+testpaths = ["tests"]
+# 不在这里写 -q：CI 与本地文档都用 `python -m pytest tests -q`，两处 -q 叠加成
+# -qq 会把最后的 "N passed" 汇总行也吞掉，反而看不清结果。-ra 只补一句失败/跳过摘要。
+addopts = "-ra"
+filterwarnings = [
+    # 测试内的 ThreadingHTTPServer 在收尾时可能留下未关闭的 socket 句柄，
+    # 由 CPython 回收顺序决定，不影响任何断言结果，故整体忽略该类噪音。
+    "ignore::ResourceWarning",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+# 产物目录与本地运行残留不参与静态检查。
+extend-exclude = [
+    "examples",
+    "_verify",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = [
+    # 报告/提示文案里有大量中英混排的长字符串，硬折行会降低可读性；
+    # 行长上限仍由 [tool.ruff] line-length 约束格式化行为。
+    "E501",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["llmtools", "sd"]
+
+[tool.coverage.run]
+# 刻意不写 source：coverage 会把 source 里的条目当成可导入的包名，
+# 而 "model-checkup" / "skill-distiller" 含连字符、不是包，从别的目录跑会直接报错。
+# 只用 omit 排除测试与示例，覆盖面按实际被导入的文件统计。
+omit = ["tests/*", "examples/*", "_verify/*"]
+
+[tool.coverage.report]
+skip_empty = true

@@ -1,0 +1,33 @@
+{
+  "_comment": "Generic OpenAI-compatible template. Confirm the schema of your client build before importing.",
+  "models": [
+    {
+      "name": "openrouter/openrouter/free",
+      "provider": "openai-compatible",
+      "baseUrl": "http://127.0.0.1:20128/v1",
+      "apiKey": "${LLMTOOLS_API_KEY}",
+      "model": "openrouter/openrouter/free"
+    },
+    {
+      "name": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "openai-compatible",
+      "baseUrl": "http://127.0.0.1:20128/v1",
+      "apiKey": "${LLMTOOLS_API_KEY}",
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    {
+      "name": "sensenova/deepseek-v4-flash",
+      "provider": "openai-compatible",
+      "baseUrl": "http://127.0.0.1:20128/v1",
+      "apiKey": "${LLMTOOLS_API_KEY}",
+      "model": "sensenova/deepseek-v4-flash"
+    },
+    {
+      "name": "st/deepseek-v4.1-flash",
+      "provider": "openai-compatible",
+      "baseUrl": "http://127.0.0.1:20128/v1",
+      "apiKey": "${LLMTOOLS_API_KEY}",
+      "model": "st/deepseek-v4.1-flash"
+    }
+  ]
+}

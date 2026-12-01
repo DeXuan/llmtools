@@ -1,0 +1,20 @@
+# Windows .bat launchers silently fail with LF endings — cmd.exe misparses the
+# script line by line and executes fragments as commands. Force CRLF on checkout
+# on every platform, independent of core.autocrlf.
+*.bat text eol=crlf
+
+# Everything else stays LF in the working tree so Python, TOML and HTML diffs
+# remain stable across Windows/Linux CI.
+*.py  text eol=lf
+*.md  text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Generated examples are text; keep them LF too.
+examples/** text eol=lf

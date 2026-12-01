@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>模型体检报告 · 2026-12-01 14:29:51</title>
+<style>
+:root{
+  --bg:#0b0d12; --panel:#141820; --panel2:#1b202a; --line:#2b3240;
+  --txt:#e8ecf3; --sub:#9aa5b5; --dim:#7d8899;
+  --blue:#0a84ff; --green:#30d158; --orange:#ff9f0a; --red:#ff453a;
+  --cyan:#64d2ff; --purple:#bf5af2; --pink:#ff375f;
+  --radius:14px; --radius-lg:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 72px}
+/* Keyboard focus must be visible everywhere. Nothing sets outline:none without
+   a replacement ring, so Tab never lands on an invisible control. */
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+th.sortable button:focus-visible{outline-offset:-3px;border-radius:6px}
+/* Visually hidden, still announced: used for <caption> on data tables. */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+header{position:relative;border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px 26px;
+  background:linear-gradient(135deg,#141b28,#10131a 62%,#171322);overflow:hidden}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(720px 220px at 88% -30%,rgba(10,132,255,.20),transparent 70%)}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}
+h1{margin:8px 0 6px;font-size:30px;letter-spacing:-.4px;line-height:1.2}
+.lede{color:var(--sub);margin:0;max-width:790px}
+.meta{color:var(--dim);font-size:12px;margin-top:12px;line-height:1.7;word-break:break-word}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi b{display:block;font-size:26px;line-height:1.25;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--sub);font-size:12px}
+.kpi:nth-child(1) b{color:var(--cyan)}.kpi:nth-child(2) b{color:var(--green)}
+.kpi:nth-child(3) b{color:var(--orange)}.kpi:nth-child(4) b{color:var(--purple)}
+h2{font-size:19px;margin:32px 0 12px;padding-left:11px;border-left:3px solid var(--blue);letter-spacing:-.2px}
+h2 small{color:var(--dim);font-weight:400;font-size:12px;margin-left:8px;letter-spacing:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.verdict{border:1px solid var(--line);border-radius:var(--radius);padding:15px 18px;margin:0 0 6px;
+  font-size:13px;background:var(--panel);line-height:1.75}
+.verdict b{display:block;font-size:11px;letter-spacing:1.5px;margin-bottom:5px;color:var(--sub)}
+.verdict.bad{border-color:rgba(255,69,58,.35)}.verdict.bad b{color:#ff766e}
+.verdict.warn{border-color:rgba(255,159,10,.35)}.verdict.warn b{color:#ffb340}
+.verdict.ok{border-color:rgba(48,209,88,.35)}.verdict.ok b{color:#5ee08a}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+  -webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:880px;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--panel2);color:var(--sub);font-weight:600;white-space:nowrap;position:sticky;top:0;z-index:2}
+/* The header cell itself is not focusable — a <button> inside it is. Padding
+   moves onto the button so the whole cell stays the hit area, exactly as when
+   the click handler lived on the <th>. */
+th.sortable{padding:0}
+th.sortable button{display:block;width:100%;margin:0;padding:10px 12px;background:none;border:0;
+  color:inherit;font:inherit;font-weight:600;text-align:left;white-space:nowrap;cursor:pointer}
+th.sortable button:hover{color:var(--txt)}
+th.sortable button::after{content:"↕";opacity:.35;margin-left:5px;font-size:11px}
+th.sortable[data-dir="asc"] button::after{content:"↑";opacity:.9}
+th.sortable[data-dir="desc"] button::after{content:"↓";opacity:.9}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+.rank{color:var(--dim);font-variant-numeric:tabular-nums}
+.model b{display:block;font-size:13px;word-break:break-all;line-height:1.45}
+.model span{color:var(--dim);font-size:11px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.score{color:var(--cyan);font-weight:700}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:700;
+  white-space:nowrap;line-height:1.6;vertical-align:middle}
+.tag.ok{color:#5ee08a;background:rgba(48,209,88,.13);border:1px solid rgba(48,209,88,.3)}
+.tag.bad{color:#ff766e;background:rgba(255,69,58,.13);border:1px solid rgba(255,69,58,.32)}
+.tag.warn{color:#ffb340;background:rgba(255,159,10,.13);border:1px solid rgba(255,159,10,.32)}
+.tag.dim{color:#9aa5b5;background:rgba(154,165,181,.1);border:1px solid var(--line)}
+.tag.info{color:var(--cyan);background:rgba(100,210,255,.1);border:1px solid rgba(100,210,255,.28)}
+.err{color:var(--sub);font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.action{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.action b{display:block;font-size:12px;color:var(--txt);margin-bottom:3px;line-height:1.55}
+.action span{display:block;color:var(--sub);font-size:12px;line-height:1.6}
+.action span.tag{display:inline-block;margin:0 2px}
+.bar-row{display:grid;grid-template-columns:170px 1fr 46px;gap:10px;align-items:center;
+  margin:7px 0;font-size:12px;color:var(--sub)}
+.bar-track{height:9px;background:#222936;border-radius:6px;overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:6px;transition:width .4s ease}
+.bar-row b{text-align:right;color:var(--sub);font-weight:400;font-variant-numeric:tabular-nums}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pick{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}
+.pick-top span{color:var(--dim);font-size:11px;margin-right:5px}
+.pick-top b{font-size:12px;line-height:1.4;display:block;margin-top:3px;word-break:break-all}
+.pick-meta{color:var(--sub);font-size:11px;margin-top:7px}
+.pick-agent{color:var(--green);font-size:11px;margin-top:5px}
+pre{background:#0e1219;border:1px solid var(--line);border-radius:10px;padding:13px 15px;
+  overflow-x:auto;font-size:12px;line-height:1.65;margin:0;color:#c9d4e4}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.copy{position:relative}
+.copy button{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.06);color:var(--sub);
+  border:1px solid var(--line);border-radius:7px;font-size:11px;padding:3px 9px;cursor:pointer}
+.copy button:hover{color:var(--txt);border-color:var(--blue)}
+.empty{text-align:center;color:var(--dim);padding:46px 0;font-size:13px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:12px;line-height:1.8}
+.spark{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:11px;margin-top:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+@media(max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .picks{grid-template-columns:repeat(2,1fr)}
+  .actions{grid-template-columns:1fr}
+  h1{font-size:23px}
+  .wrap{padding:20px 13px 60px}
+  .bar-row{grid-template-columns:120px 1fr 38px}
+}
+@media(max-width:520px){
+  .picks{grid-template-columns:1fr}
+  .kpi b{font-size:22px}
+}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--panel2:#f4f5f7;--line:#d8dbe2;--txt:#111;--sub:#444;--dim:#666}
+  body{background:#fff}
+  header::after{display:none}
+  .copy button{display:none}
+  .table-wrap{overflow:visible}
+  table{min-width:0}
+  h2{break-after:avoid}
+  .pick,.kpi,.panel,.card{break-inside:avoid}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div class="wrap">
+<header><div class="kicker">MODEL CHECKUP</div><h1>模型体检报告</h1>
+<p class="lede">按 agent 的真实用法探测：先发短问答，再发长 system + 工具 schema + 多步指令。
+短问答通过但工具调用失败，会单独标出来。</p>
+<div class="meta">生成于 2026-12-01 14:29:51 · 网关 http://127.0.0.1:20128/v1 ·
+模式 both · 超时 45s · DEMO DATA · <span style="color:#ffb340">2 个模型存在抖动（重复探测通过率不足 100%）</span></div></header>
+<main>
+<div class="kpis"><div class="kpi"><b>7</b><span>探测模型</span></div><div class="kpi"><b>4</b><span>基础可用</span></div><div class="kpi"><b>2</b><span>Agent 工具通过</span></div><div class="kpi"><b>4900 ms</b><span>可用模型 P95 延迟</span></div></div>
+<div class="verdict warn"><b>诊断结论</b>部分模型已失效，建议移除失败项，并保留 agent_ready=true 的模型作为第一梯队。</div>
+
+<h2>一、排名<small>点击表头按钮排序，首次点击为降序</small></h2><div class="table-wrap" role="region" aria-label="模型排名表格，可横向滚动" tabindex="0"><table class="sortable"><caption class="sr-only">模型体检排名，共 7 个模型，列依次为序号、模型、可用状态、Agent 工具调用、稳定性、延迟、生成速度、得分、失败分类。表头按钮可排序，首次点击为降序。</caption><thead><tr><th scope="col"><button type="button">#</button></th><th scope="col"><button type="button">模型</button></th><th scope="col"><button type="button">状态</button></th><th scope="col"><button type="button">Agent</button></th><th scope="col"><button type="button">稳定性</button></th><th scope="col"><button type="button">延迟</button></th><th scope="col"><button type="button">tok/s</button></th><th scope="col"><button type="button">得分</button></th><th scope="col"><button type="button">失败分类</button></th></tr></thead><tbody><tr>
+<td class="rank">1</td>
+<td class="model" data-v="openrouter/openrouter/free"><b>openrouter/openrouter/free</b><span>openrouter</span></td>
+<td data-v="1"><span class="tag ok">可用</span></td>
+<td data-v="1"><span class="tag ok">是</span></td>
+<td data-v="1.00"><span class="tag ok">稳定</span> <span class="num" style="color:var(--dim);font-size:11px">100%</span></td>
+<td class="num" data-v="1540">1540 ms</td>
+<td class="num" data-v="12.4">12.4</td>
+<td class="num score" data-v="91">91</td>
+<td class="err">—</td>
+</tr><tr>
+<td class="rank">2</td>
+<td class="model" data-v="nvidia/nvidia/nemotron-3-ultra-550b-a55b"><b>nvidia/nvidia/nemotron-3-ultra-550b-a55b</b><span>nvidia</span></td>
+<td data-v="1"><span class="tag ok">可用</span></td>
+<td data-v="1"><span class="tag ok">是</span></td>
+<td data-v="1.00"><span class="tag ok">稳定</span> <span class="num" style="color:var(--dim);font-size:11px">100%</span></td>
+<td class="num" data-v="2380">2380 ms</td>
+<td class="num" data-v="8.1">8.1</td>
+<td class="num score" data-v="84">84</td>
+<td class="err">—</td>
+</tr><tr>
+<td class="rank">3</td>
+<td class="model" data-v="sensenova/deepseek-v4-flash"><b>sensenova/deepseek-v4-flash</b><span>sensenova</span></td>
+<td data-v="1"><span class="tag ok">可用</span></td>
+<td data-v="0"><span class="tag dim">否</span></td>
+<td data-v="0.83"><span class="tag warn">抖动</span> <span class="num" style="color:var(--dim);font-size:11px">83%</span></td>
+<td class="num" data-v="3120">3120 ms</td>
+<td class="num" data-v="6.2">6.2</td>
+<td class="num score" data-v="73">73</td>
+<td class="err">—</td>
+</tr><tr>
+<td class="rank">4</td>
+<td class="model" data-v="st/deepseek-v4.1-flash"><b>st/deepseek-v4.1-flash</b><span>st</span></td>
+<td data-v="1"><span class="tag ok">可用</span></td>
+<td data-v="0"><span class="tag dim">否</span></td>
+<td data-v="0.67"><span class="tag warn">抖动</span> <span class="num" style="color:var(--dim);font-size:11px">67%</span></td>
+<td class="num" data-v="4900">4900 ms</td>
+<td class="num" data-v="4.4">4.4</td>
+<td class="num score" data-v="66">66</td>
+<td class="err">—</td>
+</tr><tr>
+<td class="rank">5</td>
+<td class="model" data-v="nvidia/minimaxai/minimax-m3"><b>nvidia/minimaxai/minimax-m3</b><span>nvidia</span></td>
+<td data-v="0"><span class="tag bad">失败</span></td>
+<td data-v="0"><span class="tag dim">否</span></td>
+<td data-v="0.00"><span class="tag bad">不可用</span> <span class="num" style="color:var(--dim);font-size:11px">0%</span></td>
+<td class="num" data-v="410">410 ms</td>
+<td class="num" data-v="0">0</td>
+<td class="num score" data-v="0">0</td>
+<td class="err">EOL/已下线</td>
+</tr><tr>
+<td class="rank">6</td>
+<td class="model" data-v="openrouter/minimax/minimax-m3:free"><b>openrouter/minimax/minimax-m3:free</b><span>openrouter</span></td>
+<td data-v="0"><span class="tag bad">失败</span></td>
+<td data-v="0"><span class="tag dim">否</span></td>
+<td data-v="0.00"><span class="tag bad">不可用</span> <span class="num" style="color:var(--dim);font-size:11px">0%</span></td>
+<td class="num" data-v="503">503 ms</td>
+<td class="num" data-v="0">0</td>
+<td class="num score" data-v="0">0</td>
+<td class="err">EOL/已下线</td>
+</tr><tr>
+<td class="rank">7</td>
+<td class="model" data-v="gemini/gemini-2.5-flash"><b>gemini/gemini-2.5-flash</b><span>gemini</span></td>
+<td data-v="0"><span class="tag bad">失败</span></td>
+<td data-v="0"><span class="tag dim">否</span></td>
+<td data-v="0.00"><span class="tag bad">不可用</span> <span class="num" style="color:var(--dim);font-size:11px">0%</span></td>
+<td class="num" data-v="30000">30000 ms</td>
+<td class="num" data-v="0">0</td>
+<td class="num score" data-v="0">0</td>
+<td class="err">超时</td>
+</tr></tbody></table></div><h2>二、失败分布与处理建议</h2><div class="panel"><div class="bar-row" role="img" aria-label="EOL/已下线：2，占 67%"><span>EOL/已下线</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%;background:var(--red)"></span></span><b>2</b></div><div class="bar-row" role="img" aria-label="超时：1，占 33%"><span>超时</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:50%;background:var(--red)"></span></span><b>1</b></div><div class="actions" style="margin-top:14px"><div class="action"><b>EOL/已下线 × 2</b><span>从组合与客户端配置中删除</span></div><div class="action"><b>超时 × 1</b><span>先单发复测；持续超时说明上游不可用</span></div></div></div><h2>三、建议优先配置</h2><div class="picks"><div class="pick"><div class="pick-top"><span>#1</span><b>openrouter/openrouter/free</b></div><div class="pick-meta">1540 ms · 12.4 tok/s · 得分 91</div><div class="pick-agent">Agent 工具调用：通过</div></div><div class="pick"><div class="pick-top"><span>#2</span><b>nvidia/nvidia/nemotron-3-ultra-550b-a55b</b></div><div class="pick-meta">2380 ms · 8.1 tok/s · 得分 84</div><div class="pick-agent">Agent 工具调用：通过</div></div><div class="pick"><div class="pick-top"><span>#3</span><b>sensenova/deepseek-v4-flash</b></div><div class="pick-meta">3120 ms · 6.2 tok/s · 得分 73</div><div class="pick-agent">Agent 工具调用：未通过</div></div><div class="pick"><div class="pick-top"><span>#4</span><b>st/deepseek-v4.1-flash</b></div><div class="pick-meta">4900 ms · 4.4 tok/s · 得分 66</div><div class="pick-agent">Agent 工具调用：未通过</div></div></div><h2>四、导出清单<small>可直接复制到客户端</small></h2><div class="panel"><div style="margin-bottom:14px"><div style="color:var(--sub);font-size:12px;margin-bottom:6px">claude-code.env</div><div class="copy"><button type="button">复制</button><pre><code># Claude Code / Anthropic-compatible clients
+export ANTHROPIC_BASE_URL=&quot;http://127.0.0.1:20128/v1&quot;
+export ANTHROPIC_AUTH_TOKEN=&quot;${LLMTOOLS_API_KEY}&quot;
+export ANTHROPIC_MODEL=&quot;openrouter/openrouter/free&quot;
+# Single model. Build a combo first if you want failover.
+# Do not append /v1 twice if the client does it for you.
+</code></pre></div></div><div style="margin-bottom:14px"><div style="color:var(--sub);font-size:12px;margin-bottom:6px">litellm-config.yaml</div><div class="copy"><button type="button">复制</button><pre><code># LiteLLM proxy / Router config generated by llmtools
+# pip install &#x27;litellm[proxy]&#x27;  -&gt;  litellm --config litellm-config.yaml
+
+model_list:
+  - model_name: openrouter/openrouter/free
+    litellm_params:
+      model: openai/openrouter/openrouter/free
+      api_base: http://127.0.0.1:20128/v1
+      api_key: os.environ/LLMTOOLS_API_KEY
+  - model_name: nvidia/nvidia/nemotron-3-ultra-550b-a55b
+    litellm_params:
+      model: openai/nvidia/nvidia/nemotron-3-ultra-550b-a55b
+      api_base: http://127.0.0.1:20128/v1
+      api_key: os.environ/LLMTOOLS_API_KEY
+  - model_name: sensenova/deepseek-v4-flash
+    litellm_params:
+      model: openai/sensenova/deepseek-v4-flash
+      api_base: http://127.0.0.1:20128/v1
+      api_key: os.environ/LLMTOOLS_API_KEY
+  - model_name: st/deepseek-v4.1-flash
+    litellm_params:
+      model: openai/st/deepseek-v4.1-flash
+      api_base: http://127.0.0.1:20128/v1
+      api_key: os.environ/LLMTOOLS_API_KEY
+
+router_settings:
+  routing_strategy: latency-based-routing
+  num_retries: 2
+  # a model must fail this many times before the router cools it down
+  allowed_fails: 1
+  cooldown_time: 30
+  fallbacks:
+  - openrouter/openrouter/free: [&#x27;nvidia/nvidia/nemotron-3-ultra-550b-a55b&#x27;, &#x27;sensenova/deepseek-v4-flash&#x27;, &#x27;st/deepseek-v4.1-flash&#x27;]
+  - nvidia/nvidia/nemotron-3-ultra-550b-a55b: [&#x27;openrouter/openrouter/free&#x27;, &#x27;sensenova/deepseek-v4-flash&#x27;, &#x27;st/deepseek-v4.1-flash&#x27;]
+  - sensenova/deepseek-v4-flash: [&#x27;openrouter/openrouter/free&#x27;, &#x27;nvidia/nvidia/nemotron-3-ultra-550b-a55b&#x27;, &#x27;st/deepseek-v4.1-flash&#x27;]
+</code></pre></div></div></div>
+</main>
+<footer>配置片段已写入 config-snippets/。默认只跑只读探测；只有显式传 --rebuild-combo 才会写 9router 数据库，写前自动备份为 data.sqlite.bak-&lt;tag&gt;-&lt;时间戳&gt;，且默认不覆盖同名组合。密钥只从环境或本地数据库读取，报告里不含真实 key。</footer>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('table.sortable').forEach(function(t){
+    var tb=t.tBodies[0]; if(!tb) return;
+    var ths=t.querySelectorAll('th');
+    ths.forEach(function(th,i){
+      th.classList.add('sortable');
+      // aria-sort is the only sort state a screen reader can announce; keeping
+      // it in sync with the visual arrow is what makes the button meaningful.
+      if(!th.hasAttribute('aria-sort')) th.setAttribute('aria-sort','none');
+      // The handler lives on the <th> so a mouse click anywhere in the cell and
+      // a keyboard activation of the inner <button> (Enter/Space fire a click
+      // that bubbles) both go through this one path.
+      th.addEventListener('click',function(){
+        // First click sorts descending. On a leaderboard the useful end is the
+        // top, and the previous ascending-first order put every 0-score failure
+        // at the top of the "得分" column — the opposite of what was asked for.
+        var dir = th.dataset.dir==='desc' ? 'asc' : 'desc';
+        ths.forEach(function(o){
+          o.removeAttribute('data-dir');
+          o.setAttribute('aria-sort','none');
+        });
+        th.dataset.dir=dir;
+        th.setAttribute('aria-sort', dir==='asc' ? 'ascending' : 'descending');
+        var rows=Array.prototype.slice.call(tb.rows);
+        rows.sort(function(a,b){
+          var x=a.cells[i], y=b.cells[i]; if(!x||!y) return 0;
+          var vx=x.dataset.v!==undefined?x.dataset.v:x.innerText.trim();
+          var vy=y.dataset.v!==undefined?y.dataset.v:y.innerText.trim();
+          var nx=parseFloat(vx), ny=parseFloat(vy);
+          if(!isNaN(nx)&&!isNaN(ny)) return dir==='asc'?nx-ny:ny-nx;
+          return dir==='asc'?vx.localeCompare(vy,'zh'):vy.localeCompare(vx,'zh');
+        });
+        rows.forEach(function(r){tb.appendChild(r)});
+      });
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.copy button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var pre=b.parentElement.querySelector('pre'); if(!pre) return;
+      var txt=pre.innerText, done=function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制'},1400)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,done);}
+      else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);
+        ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done();}
+    });
+  });
+})();
+</script>
+</body></html>

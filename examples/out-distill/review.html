@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>排障经验库 · 7 条</title>
+<style>
+:root{
+  --bg:#0b0d12; --panel:#141820; --panel2:#1b202a; --line:#2b3240;
+  --txt:#e8ecf3; --sub:#9aa5b5; --dim:#7d8899;
+  --blue:#0a84ff; --green:#30d158; --orange:#ff9f0a; --red:#ff453a;
+  --cyan:#64d2ff; --purple:#bf5af2; --pink:#ff375f;
+  --radius:14px; --radius-lg:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 72px}
+/* Keyboard focus must be visible everywhere. Nothing sets outline:none without
+   a replacement ring, so Tab never lands on an invisible control. */
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+th.sortable button:focus-visible{outline-offset:-3px;border-radius:6px}
+/* Visually hidden, still announced: used for <caption> on data tables. */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+header{position:relative;border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px 26px;
+  background:linear-gradient(135deg,#141b28,#10131a 62%,#171322);overflow:hidden}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(720px 220px at 88% -30%,rgba(10,132,255,.20),transparent 70%)}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}
+h1{margin:8px 0 6px;font-size:30px;letter-spacing:-.4px;line-height:1.2}
+.lede{color:var(--sub);margin:0;max-width:790px}
+.meta{color:var(--dim);font-size:12px;margin-top:12px;line-height:1.7;word-break:break-word}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi b{display:block;font-size:26px;line-height:1.25;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--sub);font-size:12px}
+.kpi:nth-child(1) b{color:var(--cyan)}.kpi:nth-child(2) b{color:var(--green)}
+.kpi:nth-child(3) b{color:var(--orange)}.kpi:nth-child(4) b{color:var(--purple)}
+h2{font-size:19px;margin:32px 0 12px;padding-left:11px;border-left:3px solid var(--blue);letter-spacing:-.2px}
+h2 small{color:var(--dim);font-weight:400;font-size:12px;margin-left:8px;letter-spacing:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.verdict{border:1px solid var(--line);border-radius:var(--radius);padding:15px 18px;margin:0 0 6px;
+  font-size:13px;background:var(--panel);line-height:1.75}
+.verdict b{display:block;font-size:11px;letter-spacing:1.5px;margin-bottom:5px;color:var(--sub)}
+.verdict.bad{border-color:rgba(255,69,58,.35)}.verdict.bad b{color:#ff766e}
+.verdict.warn{border-color:rgba(255,159,10,.35)}.verdict.warn b{color:#ffb340}
+.verdict.ok{border-color:rgba(48,209,88,.35)}.verdict.ok b{color:#5ee08a}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+  -webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:880px;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--panel2);color:var(--sub);font-weight:600;white-space:nowrap;position:sticky;top:0;z-index:2}
+/* The header cell itself is not focusable — a <button> inside it is. Padding
+   moves onto the button so the whole cell stays the hit area, exactly as when
+   the click handler lived on the <th>. */
+th.sortable{padding:0}
+th.sortable button{display:block;width:100%;margin:0;padding:10px 12px;background:none;border:0;
+  color:inherit;font:inherit;font-weight:600;text-align:left;white-space:nowrap;cursor:pointer}
+th.sortable button:hover{color:var(--txt)}
+th.sortable button::after{content:"↕";opacity:.35;margin-left:5px;font-size:11px}
+th.sortable[data-dir="asc"] button::after{content:"↑";opacity:.9}
+th.sortable[data-dir="desc"] button::after{content:"↓";opacity:.9}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+.rank{color:var(--dim);font-variant-numeric:tabular-nums}
+.model b{display:block;font-size:13px;word-break:break-all;line-height:1.45}
+.model span{color:var(--dim);font-size:11px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.score{color:var(--cyan);font-weight:700}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:700;
+  white-space:nowrap;line-height:1.6;vertical-align:middle}
+.tag.ok{color:#5ee08a;background:rgba(48,209,88,.13);border:1px solid rgba(48,209,88,.3)}
+.tag.bad{color:#ff766e;background:rgba(255,69,58,.13);border:1px solid rgba(255,69,58,.32)}
+.tag.warn{color:#ffb340;background:rgba(255,159,10,.13);border:1px solid rgba(255,159,10,.32)}
+.tag.dim{color:#9aa5b5;background:rgba(154,165,181,.1);border:1px solid var(--line)}
+.tag.info{color:var(--cyan);background:rgba(100,210,255,.1);border:1px solid rgba(100,210,255,.28)}
+.err{color:var(--sub);font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.action{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.action b{display:block;font-size:12px;color:var(--txt);margin-bottom:3px;line-height:1.55}
+.action span{display:block;color:var(--sub);font-size:12px;line-height:1.6}
+.action span.tag{display:inline-block;margin:0 2px}
+.bar-row{display:grid;grid-template-columns:170px 1fr 46px;gap:10px;align-items:center;
+  margin:7px 0;font-size:12px;color:var(--sub)}
+.bar-track{height:9px;background:#222936;border-radius:6px;overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:6px;transition:width .4s ease}
+.bar-row b{text-align:right;color:var(--sub);font-weight:400;font-variant-numeric:tabular-nums}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pick{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}
+.pick-top span{color:var(--dim);font-size:11px;margin-right:5px}
+.pick-top b{font-size:12px;line-height:1.4;display:block;margin-top:3px;word-break:break-all}
+.pick-meta{color:var(--sub);font-size:11px;margin-top:7px}
+.pick-agent{color:var(--green);font-size:11px;margin-top:5px}
+pre{background:#0e1219;border:1px solid var(--line);border-radius:10px;padding:13px 15px;
+  overflow-x:auto;font-size:12px;line-height:1.65;margin:0;color:#c9d4e4}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.copy{position:relative}
+.copy button{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.06);color:var(--sub);
+  border:1px solid var(--line);border-radius:7px;font-size:11px;padding:3px 9px;cursor:pointer}
+.copy button:hover{color:var(--txt);border-color:var(--blue)}
+.empty{text-align:center;color:var(--dim);padding:46px 0;font-size:13px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:12px;line-height:1.8}
+.spark{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:11px;margin-top:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+@media(max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .picks{grid-template-columns:repeat(2,1fr)}
+  .actions{grid-template-columns:1fr}
+  h1{font-size:23px}
+  .wrap{padding:20px 13px 60px}
+  .bar-row{grid-template-columns:120px 1fr 38px}
+}
+@media(max-width:520px){
+  .picks{grid-template-columns:1fr}
+  .kpi b{font-size:22px}
+}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--panel2:#f4f5f7;--line:#d8dbe2;--txt:#111;--sub:#444;--dim:#666}
+  body{background:#fff}
+  header::after{display:none}
+  .copy button{display:none}
+  .table-wrap{overflow:visible}
+  table{min-width:0}
+  h2{break-after:avoid}
+  .pick,.kpi,.panel,.card{break-inside:avoid}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:18px 0}
+#q{flex:1;min-width:210px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:10px 13px;color:var(--txt);font-size:14px;outline:none}
+#q:focus{border-color:var(--blue)}
+/* outline:none above is only safe because keyboard focus gets an explicit ring */
+#q:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--sub);border-radius:20px;
+  padding:7px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+.chip:hover{color:var(--txt)}
+.chip.active{border-color:var(--blue);color:#fff;background:rgba(10,132,255,.18)}
+.chip b{color:var(--dim);font-weight:400;margin-left:4px}
+select#sort{background:var(--panel);border:1px solid var(--line);color:var(--sub);border-radius:10px;
+  padding:9px 11px;font-size:12px;font-family:inherit;cursor:pointer}
+#count{color:var(--dim);font-size:12px;margin-left:auto;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 17px}
+.card-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.pid{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.dom{font-size:11px;color:var(--cyan);background:rgba(100,210,255,.1);
+  border:1px solid rgba(100,210,255,.25);padding:1px 7px;border-radius:20px}
+.sev{font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px}
+.sev-hi{color:#ff766e;background:rgba(255,69,58,.15);border:1px solid rgba(255,69,58,.35)}
+.sev-mid{color:#ffb340;background:rgba(255,159,10,.13);border:1px solid rgba(255,159,10,.3)}
+.sev-lo{color:#9aa5b5;background:rgba(154,165,181,.1);border:1px solid var(--line)}
+.flag{font-size:10px;color:#bf5af2;border:1px solid rgba(191,90,242,.4);border-radius:20px;
+  padding:1px 7px;white-space:nowrap}
+.flag.warn{color:#ffb340;border-color:rgba(255,159,10,.45);background:rgba(255,159,10,.08)}
+.q{margin-left:auto;font-size:11px;color:var(--dim)}
+.card h3{margin:2px 0 9px;font-size:15px;line-height:1.45}
+.field{display:grid;grid-template-columns:38px 1fr;gap:7px;margin:5px 0}
+.field span{color:var(--dim);font-size:11px;padding-top:2px}
+.field p{margin:0;color:var(--sub);font-size:13px}
+.raw{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
+.raw summary{color:var(--dim);font-size:11px;cursor:pointer}
+.raw summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+.raw p{margin:6px 0 0;color:#7c8798;font-size:12px;line-height:1.7}
+.src{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);color:var(--dim);
+  font-size:11px;word-break:break-all}
+.mini{margin-top:9px;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  color:var(--sub);border-radius:8px;font-size:11px;padding:4px 10px;cursor:pointer;font-family:inherit}
+.mini:hover{color:var(--txt);border-color:var(--blue)}
+.conflict{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+.conflict .action b{color:#ffb340}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.conflict{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header><div class="kicker">PITFALL PLAYBOOK</div><h1>排障经验库</h1>
+<p class="lede">把散落在记忆和会话里的「现象 → 根因 → 正解 → 判据 → 禁区」抽成可检索的条目。
+先用判据验证，再动手修。</p>
+<div class="meta">生成于 2026-12-01 14:29 · 扫描 1 个记忆文件 ·
+原始候选 7 条 · 去重后 7 条</div></header>
+<div class="kpis"><div class="kpi"><b>7</b><span>去重条目</span></div><div class="kpi"><b>5</b><span>场景分类</span></div><div class="kpi"><b>0</b><span>高严重度</span></div><div class="kpi"><b>40/100</b><span>库健康度</span></div></div>
+<main>
+<div class="toolbar">
+  <input id="q" type="search" aria-label="搜索条目（现象、根因、命令、路径）"
+         placeholder="搜索现象、根因、命令、路径…（按 / 聚焦）">
+  <select id="sort" aria-label="排序">
+    <option value="q">按质量分</option><option value="sev">按严重度</option>
+    <option value="domain">按场景</option><option value="id">按编号</option>
+  </select>
+  <button class="chip" id="sevOnly" type="button" aria-pressed="false">仅看高严重度</button>
+  <span id="count" role="status" aria-live="polite"></span>
+</div>
+<div class="toolbar" style="margin-top:0" role="group" aria-label="按场景筛选">
+  <button class="chip active" data-d="all" type="button" aria-pressed="true">全部 <b>7</b></button><button class="chip" data-d="Windows/批处理" type="button">Windows/批处理 <b>2</b></button><button class="chip" data-d="自动化/备份" type="button">自动化/备份 <b>2</b></button><button class="chip" data-d="代理/网络" type="button">代理/网络 <b>1</b></button><button class="chip" data-d="其他" type="button">其他 <b>1</b></button><button class="chip" data-d="容器/服务器" type="button">容器/服务器 <b>1</b></button>
+</div>
+<div class="grid" id="grid"><article class="card" data-domain="Windows/批处理" data-sev="1"
+ data-q="13" data-id="P001"
+ data-text="中文写在 markdown 表格里，导出的数据全变成问号 导出 csv 之后用表格软件打开，中文全部乱码。 正解是打开文件时显式传 encoding 参数，csv 里再加一个 bom 让表格软件识别编码。 导出 csv 之后用表格软件打开，中文全部乱码。根因是写文件时用了系统默认编码，而不是显式指定 utf-8。正解是打开文件时显式传 encoding 参数，csv 里再加一个 bom 让表格软件识别编码。判据：用二进制方式读回来，中文占三字节且能原样还原。不要在文本模式下依赖默认编码。">
+<div class="card-top"><span class="pid">P001</span><span class="dom">Windows/批处理</span>
+<span class="sev sev-lo">LOW</span><span class="flag warn">机器未改写·待人工</span><span class="q">Q13</span></div>
+<h3>中文写在 markdown 表格里，导出的数据全变成问号</h3>
+<div class="field"><span>现象</span><p>导出 CSV 之后用表格软件打开，中文全部乱码。</p></div><div class="field"><span>根因</span><p>根因是写文件时用了系统默认编码，而不是显式指定 UTF-8。</p></div><div class="field"><span>正解</span><p>正解是打开文件时显式传 encoding 参数，CSV 里再加一个 BOM 让表格软件识别编码。</p></div><div class="field"><span>判据</span><p>用二进制方式读回来，中文占三字节且能原样还原。</p></div>
+<details class="raw"><summary>查看原文</summary><p>导出 CSV 之后用表格软件打开，中文全部乱码。根因是写文件时用了系统默认编码，而不是显式指定 UTF-8。正解是打开文件时显式传 encoding 参数，CSV 里再加一个 BOM 让表格软件识别编码。判据：用二进制方式读回来，中文占三字节且能原样还原。不要在文本模式下依赖默认编码。</p></details>
+<div class="src">memory\2026-05-04.md
+
+</div>
+<button class="mini" data-copy="### 中文写在 markdown 表格里，导出的数据全变成问号
+现象：导出 CSV 之后用表格软件打开，中文全部乱码。
+根因：根因是写文件时用了系统默认编码，而不是显式指定 UTF-8。
+正解：正解是打开文件时显式传 encoding 参数，CSV 里再加一个 BOM 让表格软件识别编码。
+判据：用二进制方式读回来，中文占三字节且能原样还原。" type="button">复制五段</button>
+</article>
+<article class="card" data-domain="Windows/批处理" data-sev="1"
+ data-q="13" data-id="P002"
+ data-text="批处理文件出现诡异的逐行错位  双击批处理后报了一串莫名其妙的中文命令不存在，实际什么都没执行。 双击批处理后报了一串莫名其妙的中文命令不存在，实际什么都没执行。根因是文件被保存成了带 bom 的 utf-8，命令行解释器按字节读会错位，被截断的片段被当成独立命令。正解是存成 gbk 无 bom，并且不要在里面切换代码页。判据：文件头部没有 bom 三字节，换行全部是 crlf。禁止用 # 当批处理注释，那不是注释语法。">
+<div class="card-top"><span class="pid">P002</span><span class="dom">Windows/批处理</span>
+<span class="sev sev-lo">LOW</span><span class="flag warn">机器未改写·待人工</span><span class="q">Q13</span></div>
+<h3>批处理文件出现诡异的逐行错位</h3>
+<div class="field"><span>根因</span><p>根因是文件被保存成了带 BOM 的 UTF-8，命令行解释器按字节读会错位，被截断的片段被当成独立命令。</p></div><div class="field"><span>正解</span><p>双击批处理后报了一串莫名其妙的中文命令不存在，实际什么都没执行。</p></div><div class="field"><span>判据</span><p>文件头部没有 BOM 三字节，换行全部是 CRLF。</p></div><div class="field"><span>禁区</span><p>正解是存成 GBK 无 BOM，并且不要在里面切换代码页。</p></div>
+<details class="raw"><summary>查看原文</summary><p>双击批处理后报了一串莫名其妙的中文命令不存在，实际什么都没执行。根因是文件被保存成了带 BOM 的 UTF-8，命令行解释器按字节读会错位，被截断的片段被当成独立命令。正解是存成 GBK 无 BOM，并且不要在里面切换代码页。判据：文件头部没有 BOM 三字节，换行全部是 CRLF。禁止用 # 当批处理注释，那不是注释语法。</p></details>
+<div class="src">memory\2026-05-04.md
+
+</div>
+<button class="mini" data-copy="### 批处理文件出现诡异的逐行错位
+根因：根因是文件被保存成了带 BOM 的 UTF-8，命令行解释器按字节读会错位，被截断的片段被当成独立命令。
+正解：双击批处理后报了一串莫名其妙的中文命令不存在，实际什么都没执行。
+判据：文件头部没有 BOM 三字节，换行全部是 CRLF。
+禁区：正解是存成 GBK 无 BOM，并且不要在里面切换代码页。" type="button">复制五段</button>
+</article>
+<article class="card" data-domain="代理/网络" data-sev="1"
+ data-q="13" data-id="P003"
+ data-text="localhost 请求返回 502，其实是代理劫持 访问本地服务返回 502 upstream connect failed，一度以为服务挂了。 正解是 curl 加 --noproxy &#x27;*&#x27; 再试一次。 访问本地服务返回 502 upstream connect failed，一度以为服务挂了。根因是系统代理把回环请求也转发出去，代理层自己伪造了一个 502。正解是 curl 加 --noproxy &#x27;*&#x27; 再试一次。判据：绕过代理后拿到真正的 econnrefused，才说明服务确实没起。不要用普通 curl 判断本机服务是否存活。">
+<div class="card-top"><span class="pid">P003</span><span class="dom">代理/网络</span>
+<span class="sev sev-lo">LOW</span><span class="flag warn">机器未改写·待人工</span><span class="q">Q13</span></div>
+<h3>localhost 请求返回 502，其实是代理劫持</h3>
+<div class="field"><span>现象</span><p>访问本地服务返回 502 upstream connect failed，一度以为服务挂了。</p></div><div class="field"><span>根因</span><p>根因是系统代理把回环请求也转发出去，代理层自己伪造了一个 502。</p></div><div class="field"><span>正解</span><p>正解是 curl 加 --noproxy &#x27;*&#x27; 再试一次。</p></div><div class="field"><span>判据</span><p>绕过代理后拿到真正的 ECONNREFUSED，才说明服务确实没起。</p></div><div class="field"><span>禁区</span><p>不要用普通 curl 判断本机服务是否存活。</p></div>
+<details class="raw"><summary>查看原文</summary><p>访问本地服务返回 502 upstream connect failed，一度以为服务挂了。根因是系统代理把回环请求也转发出去，代理层自己伪造了一个 502。正解是 curl 加 --noproxy &#x27;*&#x27; 再试一次。判据：绕过代理后拿到真正的 ECONNREFUSED，才说明服务确实没起。不要用普通 curl 判断本机服务是否存活。</p></details>
+<div class="src">memory\2026-05-04.md
+
+</div>
+<button class="mini" data-copy="### localhost 请求返回 502，其实是代理劫持
+现象：访问本地服务返回 502 upstream connect failed，一度以为服务挂了。
+根因：根因是系统代理把回环请求也转发出去，代理层自己伪造了一个 502。
+正解：正解是 curl 加 --noproxy &#x27;*&#x27; 再试一次。
+判据：绕过代理后拿到真正的 ECONNREFUSED，才说明服务确实没起。
+禁区：不要用普通 curl 判断本机服务是否存活。" type="button">复制五段</button>
+</article>
+<article class="card" data-domain="其他" data-sev="1"
+ data-q="13" data-id="P004"
+ data-text="报告里的 p95 和成功率对不上  正解是同时统计两个指标：有响应的比例，和真正发起工具调用的比例，并单独看 p95 延迟。 压测报告里成功率 100%，但用户体感很慢。根因是组合的故障切换把失败转成了几十秒的长尾，成功率把重试后的成功算成了成功。正解是同时统计两个指标：有响应的比例，和真正发起工具调用的比例，并单独看 p95 延迟。判据：p95 明显高于 p50 说明存在长尾。不要只用成功率判断健康度。">
+<div class="card-top"><span class="pid">P004</span><span class="dom">其他</span>
+<span class="sev sev-lo">LOW</span><span class="flag warn">机器未改写·待人工</span><span class="q">Q13</span></div>
+<h3>报告里的 P95 和成功率对不上</h3>
+<div class="field"><span>根因</span><p>根因是组合的故障切换把失败转成了几十秒的长尾，成功率把重试后的成功算成了成功。</p></div><div class="field"><span>正解</span><p>正解是同时统计两个指标：有响应的比例，和真正发起工具调用的比例，并单独看 P95 延迟。</p></div><div class="field"><span>判据</span><p>P95 明显高于 P50 说明存在长尾。</p></div><div class="field"><span>禁区</span><p>不要只用成功率判断健康度。</p></div>
+<details class="raw"><summary>查看原文</summary><p>压测报告里成功率 100%，但用户体感很慢。根因是组合的故障切换把失败转成了几十秒的长尾，成功率把重试后的成功算成了成功。正解是同时统计两个指标：有响应的比例，和真正发起工具调用的比例，并单独看 P95 延迟。判据：P95 明显高于 P50 说明存在长尾。不要只用成功率判断健康度。</p></details>
+<div class="src">memory\2026-05-04.md
+
+</div>
+<button class="mini" data-copy="### 报告里的 P95 和成功率对不上
+根因：根因是组合的故障切换把失败转成了几十秒的长尾，成功率把重试后的成功算成了成功。
+正解：正解是同时统计两个指标：有响应的比例，和真正发起工具调用的比例，并单独看 P95 延迟。
+判据：P95 明显高于 P50 说明存在长尾。
+禁区：不要只用成功率判断健康度。" type="button">复制五段</button>
+</article>
+<article class="card" data-domain="容器/服务器" data-sev="2"
+ data-q="13" data-id="P005"
+ data-text="长驻服务用后台任务拉起，会话一结束就掉线 用后台任务方式启动的常驻进程，看起来跑起来了，但会话结束就静默消失，客户端报 econnrefused，极具迷惑性，容易误判成密钥或模型问题。 正解是注册系统计划任务，并把触发器设成登录时 + 定时重复，同时把执行时限设为无限制。 用后台任务方式启动的常驻进程，看起来跑起来了，但会话结束就静默消失，客户端报 econnrefused，极具迷惑性，容易误判成密钥或模型问题。根因是子进程生命周期绑在了启动它的会话上。正解是注册系统计划任务，并把触发器设成登录时 + 定时重复，同时把执行时限设为无限制。判据：netstat 里能看到 listening，而不只是 curl 有响应。禁止用 nohup 或后台标志来拉常驻服务。">
+<div class="card-top"><span class="pid">P005</span><span class="dom">容器/服务器</span>
+<span class="sev sev-mid">MID</span><span class="flag warn">机器未改写·待人工</span><span class="q">Q13</span></div>
+<h3>长驻服务用后台任务拉起，会话一结束就掉线</h3>
+<div class="field"><span>现象</span><p>用后台任务方式启动的常驻进程，看起来跑起来了，但会话结束就静默消失，客户端报 ECONNREFUSED，极具迷惑性，容易误判成密钥或模型问题。</p></div><div class="field"><span>根因</span><p>根因是子进程生命周期绑在了启动它的会话上。</p></div><div class="field"><span>正解</span><p>正解是注册系统计划任务，并把触发器设成登录时 + 定时重复，同时把执行时限设为无限制。</p></div><div class="field"><span>判据</span><p>netstat 里能看到 LISTENING，而不只是 curl 有响应。</p></div><div class="field"><span>禁区</span><p>禁止用 nohup 或后台标志来拉常驻服务。</p></div>
+<details class="raw"><summary>查看原文</summary><p>用后台任务方式启动的常驻进程，看起来跑起来了，但会话结束就静默消失，客户端报 ECONNREFUSED，极具迷惑性，容易误判成密钥或模型问题。根因是子进程生命周期绑在了启动它的会话上。正解是注册系统计划任务，并把触发器设成登录时 + 定时重复，同时把执行时限设为无限制。判据：netstat 里能看到 LISTENING，而不只是 curl 有响应。禁止用 nohup 或后台标志来拉常驻服务。</p></details>
+<div class="src">memory\2026-05-04.md
+
+</div>
+<button class="mini" data-copy="### 长驻服务用后台任务拉起，会话一结束就掉线
+现象：用后台任务方式启动的常驻进程，看起来跑起来了，但会话结束就静默消失，客户端报 ECONNREFUSED，极具迷惑性，容易误判成密钥或模型问题。
+根因：根因是子进程生命周期绑在了启动它的会话上。
+正解：正解是注册系统计划任务，并把触发器设成登录时 + 定时重复，同时把执行时限设为无限制。
+判据：netstat 里能看到 LISTENING，而不只是 curl 有响应。
+禁区：禁止用 nohup 或后台标志来拉常驻服务。" type="button">复制五段</button>
+</article>
+<article class="card" data-domain="自动化/备份" data-sev="1"
+ data-q="13" data-id="P006"
+ data-text="只看退出码的巡检，永远发现不了假绿  正解是每步都落一份可对比的产物，巡检结束时校验产物内容而不只是校验退出码。 巡检脚本逐个步骤收退出码，全绿，但业务数据其实三天没更新。根因是每一步的失败都被上一步的容错吞掉了，最终退出码仍然是 0。正解是每步都落一份可对比的产物，巡检结束时校验产物内容而不只是校验退出码。判据：产物内容与基线一致才算通过。不要让容错掩盖失败。">
+<div class="card-top"><span class="pid">P006</span><span class="dom">自动化/备份</span>
+<span class="sev sev-lo">LOW</span><span class="flag warn">机器未改写·待人工</span><span class="q">Q13</span></div>
+<h3>只看退出码的巡检，永远发现不了假绿</h3>
+<div class="field"><span>根因</span><p>根因是每一步的失败都被上一步的容错吞掉了，最终退出码仍然是 0。</p></div><div class="field"><span>正解</span><p>正解是每步都落一份可对比的产物，巡检结束时校验产物内容而不只是校验退出码。</p></div><div class="field"><span>判据</span><p>产物内容与基线一致才算通过。</p></div><div class="field"><span>禁区</span><p>不要让容错掩盖失败。</p></div>
+<details class="raw"><summary>查看原文</summary><p>巡检脚本逐个步骤收退出码，全绿，但业务数据其实三天没更新。根因是每一步的失败都被上一步的容错吞掉了，最终退出码仍然是 0。正解是每步都落一份可对比的产物，巡检结束时校验产物内容而不只是校验退出码。判据：产物内容与基线一致才算通过。不要让容错掩盖失败。</p></details>
+<div class="src">memory\2026-05-04.md
+
+</div>
+<button class="mini" data-copy="### 只看退出码的巡检，永远发现不了假绿
+根因：根因是每一步的失败都被上一步的容错吞掉了，最终退出码仍然是 0。
+正解：正解是每步都落一份可对比的产物，巡检结束时校验产物内容而不只是校验退出码。
+判据：产物内容与基线一致才算通过。
+禁区：不要让容错掩盖失败。" type="button">复制五段</button>
+</article>
+<article class="card" data-domain="自动化/备份" data-sev="1"
+ data-q="13" data-id="P007"
+ data-text="计划任务返回 ok 但产物没更新 备份任务返回 ok，但目标文件时间戳一天没变，数据实际没写进去，属于静默失败。 正解是查产物 mtime 和文件大小。 备份任务返回 ok，但目标文件时间戳一天没变，数据实际没写进去，属于静默失败。根因是脚本在写入前就因为权限问题退出了，退出码被外层包装成了 0。正解是查产物 mtime 和文件大小。判据：mtime 变化且体积非零才算成功。不要只看退出码。">
+<div class="card-top"><span class="pid">P007</span><span class="dom">自动化/备份</span>
+<span class="sev sev-lo">LOW</span><span class="flag warn">机器未改写·待人工</span><span class="q">Q13</span></div>
+<h3>计划任务返回 OK 但产物没更新</h3>
+<div class="field"><span>现象</span><p>备份任务返回 OK，但目标文件时间戳一天没变，数据实际没写进去，属于静默失败。</p></div><div class="field"><span>根因</span><p>根因是脚本在写入前就因为权限问题退出了，退出码被外层包装成了 0。</p></div><div class="field"><span>正解</span><p>正解是查产物 mtime 和文件大小。</p></div><div class="field"><span>判据</span><p>mtime 变化且体积非零才算成功。</p></div><div class="field"><span>禁区</span><p>不要只看退出码。</p></div>
+
+<div class="src">memory\2026-05-04.md
+
+</div>
+<button class="mini" data-copy="### 计划任务返回 OK 但产物没更新
+现象：备份任务返回 OK，但目标文件时间戳一天没变，数据实际没写进去，属于静默失败。
+根因：根因是脚本在写入前就因为权限问题退出了，退出码被外层包装成了 0。
+正解：正解是查产物 mtime 和文件大小。
+判据：mtime 变化且体积非零才算成功。
+禁区：不要只看退出码。" type="button">复制五段</button>
+</article></div>
+<div class="empty" id="empty">没有匹配的条目</div>
+
+</main>
+<footer>完整数据：knowledge/pitfalls.json · 技能文件：skill/SKILL.md ·
+分场景参考：skill/references/ · 来源中“|”表示多条记录合并</footer>
+</div>
+<script>
+(function(){
+  var grid=document.getElementById('grid'), cards=[].slice.call(grid.children);
+  var q=document.getElementById('q'), empty=document.getElementById('empty');
+  var state={domain:'all', text:'', sevOnly:false, sort:'q'};
+
+  function sevRank(el){ return parseInt(el.dataset.sev||'0',10); }
+  function num(el){ return parseFloat(el.dataset.q||'0'); }
+
+  function apply(){
+    var shown=0;
+    cards.forEach(function(c){
+      var okD = state.domain==='all' || c.dataset.domain===state.domain;
+      var okQ = !state.text || c.dataset.text.indexOf(state.text)>-1;
+      var okS = !state.sevOnly || sevRank(c)>=3;
+      var show = okD && okQ && okS;
+      c.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+    document.getElementById('count').textContent = shown + ' / ' + cards.length;
+  }
+
+  function sortBy(mode){
+    var sorted = cards.slice();
+    if(mode==='q'){ sorted.sort(function(a,b){return num(b)-num(a)}); }
+    else if(mode==='sev'){ sorted.sort(function(a,b){return sevRank(b)-sevRank(a) || num(b)-num(a)}); }
+    else if(mode==='id'){ sorted.sort(function(a,b){return (a.dataset.id||'').localeCompare(b.dataset.id||'')}); }
+    else if(mode==='domain'){ sorted.sort(function(a,b){
+      return (a.dataset.domain||'').localeCompare(b.dataset.domain||'','zh') || num(b)-num(a)}); }
+    cards = sorted;
+    cards.forEach(function(c){ grid.appendChild(c) });
+    apply();
+  }
+
+  q.addEventListener('input', function(e){ state.text=e.target.value.trim().toLowerCase(); apply(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='/' && document.activeElement!==q){ e.preventDefault(); q.focus(); }
+  });
+  document.getElementById('sort').addEventListener('change', function(e){ sortBy(e.target.value) });
+  var sevBtn=document.getElementById('sevOnly');
+  sevBtn.addEventListener('click', function(){
+    state.sevOnly=!state.sevOnly;
+    sevBtn.classList.toggle('active', state.sevOnly);
+    sevBtn.setAttribute('aria-pressed', state.sevOnly ? 'true' : 'false');
+    sevBtn.textContent = state.sevOnly ? '仅看高严重度 ✓' : '仅看高严重度';
+    apply();
+  });
+  // [data-d] only: the severity toggle also carries .chip, and treating it as a
+  // domain filter used to blank the grid (state.domain became undefined).
+  document.querySelectorAll('.chip[data-d]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.chip[data-d]').forEach(function(x){
+        x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
+      b.classList.add('active'); b.setAttribute('aria-pressed','true');
+      state.domain = b.dataset.d;
+      apply();
+    });
+  });
+  document.querySelectorAll('.mini').forEach(function(b){
+    b.addEventListener('click', function(){
+      var text=b.dataset.copy||'', done=function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制五段'},1400)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,done); }
+      else { var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+             ta.select(); try{document.execCommand('copy')}catch(e){} document.body.removeChild(ta); done(); }
+    });
+  });
+  sortBy('q');
+})();
+</script>
+</body></html>
